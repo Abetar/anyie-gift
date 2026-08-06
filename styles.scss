@@ -112,6 +112,63 @@ body {
   pointer-events: auto;
 }
 
+/* Burbujas decorativas: las fotos se cargan desde bubble-images/ */
+.bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  --size: 8vmin;
+  --left: 50%;
+  --duration: 12s;
+  --delay: 0s;
+  --drift: 4vmin;
+
+  position: absolute;
+  left: var(--left);
+  bottom: calc(-1 * var(--size) - 2vmin);
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid rgba(215, 255, 252, 0.42);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.8) 0 4%, transparent 12%),
+    radial-gradient(circle at 65% 72%, rgba(35, 240, 255, 0.16), transparent 58%),
+    rgba(120, 245, 255, 0.05);
+  box-shadow:
+    inset 0 0 1.5vmin rgba(255, 255, 255, 0.24),
+    0 0 2vmin rgba(35, 240, 255, 0.16);
+  opacity: 0;
+  animation: bubble-rise var(--duration) linear var(--delay) infinite;
+  will-change: transform, opacity;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    opacity: 0.78;
+    mix-blend-mode: screen;
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  8% { opacity: 0.78; }
+  70% { opacity: 0.68; }
+  100% {
+    transform: translate3d(var(--drift), calc(-100vh - var(--size) * 1.5), 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
 /* =========================
    TEXTO ARRIBA (TE AMO)
    ========================= */
@@ -1550,9 +1607,8 @@ body {
   animation-play-state: paused !important;
 }
 
-.audio-btn {
+.scene-control {
   position: fixed;
-  right: 16px;
   bottom: 16px;
   z-index: 1200;
 
@@ -1572,7 +1628,37 @@ body {
   transition: transform 200ms ease, filter 200ms ease;
 }
 
-.audio-btn:hover {
+.scene-control:hover {
   transform: translateY(-1px) scale(1.03);
   filter: brightness(1.05);
+}
+
+.scene-control:focus-visible {
+  outline: 2px solid rgba(255, 251, 0, 0.9);
+  outline-offset: 3px;
+}
+
+.audio-btn { right: 16px; }
+
+.export-btn {
+  right: 68px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.export-btn:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+body:not(.is-open) .scene-control {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble { animation-duration: 25s; }
 }
